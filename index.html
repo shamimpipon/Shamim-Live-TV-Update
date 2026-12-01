@@ -1,180 +1,691 @@
 <!DOCTYPE html>
-<html>
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<title>ROAR TV</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shamim Live TV — লাইভ টিভি অ্যাপ | প্যাকেজ ও ডাউনলোড</title>
+<meta name="description" content="Shamim Live TV — দেশি-বিদেশি লাইভ চ্যানেল দেখুন স্মার্টফোন ও Android TV-তে। ১ মাস ১০০ টাকা থেকে শুরু। এখনই ডাউনলোড করুন।">
+<meta property="og:title" content="Shamim Live TV — আপনার বিনোদনের প্রিমিয়াম ঠিকানা">
+<meta property="og:description" content="দেশি-বিদেশি লাইভ চ্যানেল, স্পোর্টস, মুভি — সবকিছু এক অ্যাপে। ১ মাস মাত্র ১০০ টাকা।">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shamimlive.pro.bd/">
+<meta property="og:image" content="https://live.shamim-iptv.workers.dev/logo/shamim%20live%20tv">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://shamimlive.pro.bd/">
+<link rel="icon" href="https://live.shamim-iptv.workers.dev/logo/shamim%20live%20tv">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Shamim Live TV",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Android",
+  "description": "Shamim Live TV একটি লাইভ আইপিটিভি অ্যাপ, যেখানে দেশি-বিদেশি চ্যানেল, স্পোর্টস ও মুভি দেখা যায়।",
+  "offers": [
+    {"@type":"Offer","name":"১ মাস প্যাকেজ","price":"100","priceCurrency":"BDT"},
+    {"@type":"Offer","name":"২ মাস প্যাকেজ","price":"200","priceCurrency":"BDT"},
+    {"@type":"Offer","name":"৬ মাস প্যাকেজ","price":"500","priceCurrency":"BDT"}
+  ],
+  "url": "https://shamimlive.pro.bd/"
+}
+</script>
 <style>
-body {
-    background: #000;
-    font-family: Arial;
-    padding: 15px;
-    margin: 0;
-}
+  :root{
+    --bg:#020504;
+    --bg2:#071009;
+    --panel:rgba(10,18,11,.86);
+    --panel2:rgba(14,24,14,.92);
+    --text:#f7faf2;
+    --muted:#a5b09f;
+    --accent:#c8ff16;
+    --accent2:#72e65a;
+    --gold:#ffd84d;
+    --cyan:#55f5d2;
+    --border:rgba(200,255,22,.26);
+    --glow:rgba(200,255,22,.24);
+    --shadow:0 18px 55px rgba(0,0,0,.48);
+  }
 
-h1 {
-    text-align: center;
-    color: #d9ff00;
-    margin-bottom: 20px;
-    font-size: 30px;
-}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(900px 430px at 50% -10%, rgba(200,255,22,.15), transparent 65%),
+      radial-gradient(700px 360px at 0% 35%, rgba(85,245,210,.07), transparent 70%),
+      radial-gradient(700px 360px at 100% 70%, rgba(114,230,90,.08), transparent 70%),
+      linear-gradient(180deg,#010302 0%,#030705 45%,#010302 100%);
+    color:var(--text);
+    font-family:"Hind Siliguri","Poppins",-apple-system,sans-serif;
+    padding:12px 16px 50px;
+    overflow-x:hidden;
+  }
 
-#searchBox {
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto 20px auto;
-    display: block;
-    padding: 12px 15px;
-    font-size: 16px;
-    border: none;
-    border-radius: 20px;
-    outline: none;
-    box-sizing: border-box;
-    background: #fff;
-}
+  body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:38px 38px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.65),transparent 80%);
+  }
 
-/* ৬টি কলামের গ্রিড লেআউট */
-.container {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
+  .wrap{width:100%;max-width:100%;margin:0 auto;position:relative}
 
-.card {
-    background: #071a4a;
-    border-radius: 15px;
-    overflow: hidden;
-    border: 2px solid #1e293b;
-    padding: 8px;
-    text-align: center;
-}
+  /* premium outer frame */
+  .wrap:before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:30px;
+    padding:1px;
+    background:linear-gradient(145deg,
+      rgba(200,255,22,.75),
+      rgba(85,245,210,.18) 28%,
+      rgba(255,216,77,.22) 60%,
+      rgba(200,255,22,.65));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+    opacity:.7;
+  }
 
-.image-box {
-    background: white;
-    padding: 8px;
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-}
+  .hero{
+    position:relative;
+    text-align:center;
+    padding:32px 22px 28px;
+    margin:0 0 18px;
+    border:1px solid rgba(200,255,22,.28);
+    border-radius:28px;
+    background:
+      linear-gradient(145deg,rgba(14,25,13,.94),rgba(3,9,5,.9));
+    box-shadow:var(--shadow),0 0 42px rgba(200,255,22,.08);
+    overflow:hidden;
+  }
 
-img {
-    width: 100%;
-    height: 80px;
-    object-fit: contain;
-}
+  .hero:after{
+    content:"";
+    position:absolute;
+    width:260px;height:260px;
+    border-radius:50%;
+    right:-100px;top:-120px;
+    background:radial-gradient(circle,rgba(200,255,22,.15),transparent 68%);
+    pointer-events:none;
+  }
 
-.logo-name {
-    color: #fff;
-    margin-top: 8px;
-    font-size: 11px;
-    font-weight: bold;
-    word-break: break-all;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
+  .logo{
+    width:96px;height:96px;
+    border-radius:24px;
+    object-fit:cover;
+    border:1px solid rgba(200,255,22,.55);
+    box-shadow:
+      0 0 0 5px rgba(200,255,22,.04),
+      0 0 34px rgba(200,255,22,.30),
+      0 14px 42px rgba(0,0,0,.45);
+    margin-bottom:14px;
+  }
 
-.bottom {
-    margin-top: 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-}
+  h1{
+    font-family:"Poppins",sans-serif;
+    font-size:clamp(28px,7vw,42px);
+    line-height:1.08;
+    font-weight:800;
+    letter-spacing:-1px;
+    background:linear-gradient(180deg,#fff 8%,#d9ff54 54%,#75e75a 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 28px rgba(200,255,22,.08);
+    margin-bottom:10px;
+  }
 
-button {
-    padding: 5px 8px;
-    border: none;
-    border-radius: 15px;
-    background: #22c55e;
-    color: white;
-    font-size: 10px;
-    cursor: pointer;
-    transition: .3s;
-}
+  .tagline{
+    display:inline-block;
+    color:#0a1005;
+    font-size:13.5px;
+    font-weight:700;
+    background:linear-gradient(90deg,var(--accent),#e8ff80,var(--accent2));
+    padding:6px 16px;
+    border-radius:999px;
+    box-shadow:0 0 24px rgba(200,255,22,.18);
+    margin-bottom:14px;
+  }
 
-button:hover {
-    background: #16a34a;
-}
+  .desc{
+    color:#c2cbbd;
+    font-size:14.5px;
+    line-height:1.75;
+    max-width:590px;
+    margin:0 auto 20px;
+  }
 
-.size {
-    font-size: 10px;
-    color: white;
-    background: #111827;
-    padding: 3px 6px;
-    border-radius: 15px;
-}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:15px 34px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#071005;
+    font-size:17px;
+    font-weight:800;
+    text-decoration:none;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 12px 34px rgba(200,255,22,.20);
+    transition:transform .2s,box-shadow .2s,filter .2s;
+  }
 
-/* রেসপনসিভ ডিজাইন */
-@media(max-width: 900px) { .container { grid-template-columns: repeat(4, 1fr); } }
-@media(max-width: 600px) { .container { grid-template-columns: repeat(2, 1fr); } }
+  .btn svg{width:20px;height:20px;flex-shrink:0}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 42px rgba(200,255,22,.30)}
+  .btn.is-active{order:-1;box-shadow:0 14px 38px rgba(200,255,22,.32)}
+  .btn.is-secondary,.btn-web{background:rgba(200,255,22,.08);color:var(--accent);border:1px solid rgba(200,255,22,.35);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .btn.is-secondary:hover,.btn-web:hover{background:rgba(200,255,22,.16);box-shadow:0 14px 34px rgba(200,255,22,.22)}
+  .btn.is-active.btn-web{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#071005;border-color:rgba(255,255,255,.18)}
+  .rec-tag{display:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(7,16,5,.16);color:#071005}
+  .btn.is-active .rec-tag{display:inline-block}
+  .device-hint{font-size:13px;color:#b7c5ae;margin-bottom:14px}
+  .btn-group{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+
+  .trust-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+  .trust-pill{font-size:12px;color:#d6e3cd;background:rgba(255,255,255,.04);border:1px solid rgba(200,255,22,.18);padding:5px 12px;border-radius:999px}
+
+  .tv-showcase{margin:24px 0 0;padding:18px;border-radius:22px;background:linear-gradient(160deg,rgba(12,22,14,.95),rgba(4,9,6,.96));border:1px solid rgba(200,255,22,.28);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .tv-view-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .tv-view-switch{display:inline-flex;gap:6px;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(200,255,22,.2)}
+  .tv-view-btn{font-size:12px;font-weight:700;padding:6px 13px;border-radius:9px;border:none;background:transparent;color:#aebaa5;cursor:pointer;font-family:inherit;transition:all .15s}
+  .tv-view-btn.active{background:var(--accent);color:#071005;box-shadow:0 4px 14px rgba(200,255,22,.25)}
+  .tv-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .tv-cats{display:flex;flex-wrap:wrap;gap:6px}
+  .tv-cat{font-size:11.5px;padding:5px 12px;border-radius:999px;color:#c2ceba;background:rgba(255,255,255,.05);border:1px solid rgba(200,255,22,.22);cursor:pointer;font-family:inherit;transition:background .15s,color .15s,border-color .15s}
+  .tv-cat:hover{background:rgba(200,255,22,.14);color:#fff;border-color:rgba(200,255,22,.45)}
+  .tv-cat.active{background:var(--accent);color:#071005;font-weight:700;border-color:var(--accent)}
+  .tv-live-badge{font-size:11px;font-weight:700;color:#ff6b6b;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.35);padding:3px 10px;border-radius:999px}
+  .tv-channels{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;max-height:460px;overflow-y:auto;padding:2px 4px 2px 2px}
+  .tv-showcase.is-mobile-view .tv-channels{max-width:420px;margin:0 auto;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px;border:1px solid rgba(200,255,22,.25);border-radius:18px;background:rgba(0,0,0,.35)}
+  .tv-channels::-webkit-scrollbar{width:5px}
+  .tv-channels::-webkit-scrollbar-thumb{background:rgba(200,255,22,.28);border-radius:99px}
+  .tv-ch{position:relative;aspect-ratio:16/10;border-radius:9px;background:#ffffff;border:1px solid rgba(200,255,22,.45);display:flex;align-items:center;justify-content:center;padding:5px;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
+  .tv-ch:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(200,255,22,.18)}
+  .tv-ch img{max-width:92%;max-height:86%;object-fit:contain;display:block}
+  .tv-ch-live{position:absolute;top:3px;right:3px;background:#16a34a;color:#fff;font-size:7.5px;font-weight:800;padding:1.5px 4px;border-radius:3px;letter-spacing:.3px;line-height:1}
+  .tv-ch-fallback{font-size:10px;font-weight:700;color:#0b140d;text-align:center;line-height:1.15}
+  .tv-statusbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;color:#9fb199}
+  .tv-statusbar b{color:var(--accent)}
+
+  .tournaments-box{margin:20px 0 0;padding:20px 18px;border-radius:20px;text-align:center;background:linear-gradient(145deg,rgba(255,216,77,.09),rgba(10,18,11,.94));border:1px solid rgba(255,216,77,.32)}
+  .tournaments-box h3{font-size:15px;color:var(--gold);margin-bottom:12px;font-weight:700}
+  .tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .tour-item{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(200,255,22,.18);font-size:13px;font-weight:600;color:#eef7e6}
+  .platforms-label{font-size:12px;color:#aebaa5;margin-bottom:10px}
+  .platforms-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .platform-pill{font-size:12px;font-weight:700;padding:6px 14px;border-radius:10px;background:rgba(200,255,22,.10);border:1px solid rgba(200,255,22,.32);color:var(--accent)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .step{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(200,255,22,.16)}
+  .step .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--accent);color:#071005;font-weight:800;font-size:12px;margin-bottom:8px}
+  .step b{display:block;font-size:13.5px;color:#f4f9ee;margin-bottom:4px}
+  .step span{font-size:12px;color:#aab5a4;line-height:1.6}
+
+  h2.section-title{
+    font-family:"Poppins",sans-serif;
+    font-size:16px;
+    letter-spacing:1.3px;
+    text-align:center;
+    color:#e9f4df;
+    margin:42px 0 20px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:center;
+  }
+
+  h2.section-title:before,
+  h2.section-title:after{
+    content:"";
+    width:62px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--accent));
+    box-shadow:0 0 8px rgba(200,255,22,.35);
+  }
+  h2.section-title:after{transform:scaleX(-1)}
+
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+  .price-card,
+  .feature,
+  .contact,
+  .about{
+    position:relative;
+    background:
+      linear-gradient(145deg,rgba(15,25,15,.92),rgba(5,11,7,.92));
+    border:1px solid transparent;
+    border-radius:20px;
+    box-shadow:0 12px 34px rgba(0,0,0,.28);
+  }
+
+  .price-card:before,
+  .feature:before,
+  .contact:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    padding:1px;
+    background:linear-gradient(135deg,rgba(200,255,22,.60),rgba(85,245,210,.12) 42%,rgba(255,216,77,.35));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+  }
+
+  .price-card{
+    padding:24px 8px 22px;
+    text-align:center;
+    overflow:hidden;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .price-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 24px rgba(200,255,22,.08)}
+  .price-card.popular{
+    background:linear-gradient(145deg,rgba(29,40,13,.98),rgba(8,16,7,.95));
+    box-shadow:0 0 0 1px rgba(200,255,22,.35),0 14px 42px rgba(200,255,22,.12);
+  }
+
+  .badge{
+    position:absolute;
+    top:0;left:50%;
+    transform:translate(-50%,-50%);
+    background:linear-gradient(90deg,var(--gold),#fff08b);
+    color:#171205;
+    font-size:10.5px;
+    font-weight:800;
+    padding:4px 12px;
+    border-radius:999px;
+    white-space:nowrap;
+    box-shadow:0 4px 16px rgba(255,216,77,.2);
+  }
+
+  .price-card .dur{color:#aebaa5;font-size:13px;margin-bottom:8px}
+  .price-card .amt{
+    font-family:"Poppins",sans-serif;
+    color:#f7fff0;
+    font-size:31px;
+    font-weight:800;
+    line-height:1;
+  }
+  .price-card .unit{color:var(--accent);font-size:12px;margin-top:6px}
+
+  .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .feature{
+    padding:19px;
+    overflow:hidden;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .feature:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.34)}
+  .feature .ico{
+    width:40px;height:40px;
+    display:grid;place-items:center;
+    border-radius:12px;
+    font-size:20px;
+    margin-bottom:11px;
+    background:rgba(200,255,22,.08);
+    border:1px solid rgba(200,255,22,.25);
+  }
+  .feature b{display:block;color:#f4f9ee;font-size:14.5px;margin-bottom:6px;font-weight:700}
+  .feature span{color:#aab5a4;font-size:12.5px;line-height:1.7}
+
+  .about{
+    margin-top:42px;
+    padding:25px;
+  }
+  .about h2{
+    font-family:"Poppins",sans-serif;
+    font-size:17px;
+    margin-bottom:8px;
+    color:#f5f9f1;
+  }
+  .about h2:not(:first-child){margin-top:22px}
+  .about p{font-size:13.5px;color:#aab5a4;line-height:1.8;margin-bottom:0}
+
+  .contact{
+    margin-top:18px;
+    padding:26px 18px;
+    text-align:center;
+    background:
+      radial-gradient(260px 120px at 50% 0%,rgba(200,255,22,.12),transparent 75%),
+      linear-gradient(145deg,rgba(14,27,13,.96),rgba(5,12,7,.94));
+  }
+  .contact p{color:#aab5a4;font-size:13px;margin-bottom:12px}
+  .contact a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:#071005;
+    background:linear-gradient(135deg,#baff15,#6ee65d);
+    font-weight:800;
+    text-decoration:none;
+    font-size:15px;
+    padding:12px 25px;
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(200,255,22,.18);
+  }
+
+  footer{
+    text-align:center;
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid rgba(200,255,22,.12);
+    color:#778272;
+    font-size:12px;
+    line-height:1.8;
+  }
+
+  @media(min-width:1024px){
+    .features-grid{grid-template-columns:repeat(4,1fr)}
+    .tour-grid{grid-template-columns:repeat(4,1fr)}
+  }
+
+  @media(max-width:620px){
+    body{padding:10px 9px 40px}
+    .hero{padding:24px 14px 22px;border-radius:22px}
+    .logo{width:84px;height:84px;border-radius:20px;margin-bottom:10px}
+    .pricing{gap:8px}
+    .price-card{padding:22px 4px 19px;border-radius:16px}
+    .price-card .amt{font-size:24px}
+    .features-grid{grid-template-columns:1fr;gap:10px}
+    .feature{border-radius:17px}
+    .tv-channels{grid-template-columns:repeat(4,1fr)}
+    .tv-showcase.is-mobile-view .tv-channels{grid-template-columns:repeat(4,1fr)}
+    .tour-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .about{padding:20px;border-radius:18px}
+    h2.section-title{margin-top:34px}
+  }
+
+  @media(max-width:390px){
+    h1{font-size:27px}
+    .tagline{font-size:12px;padding:6px 12px}
+    .desc{font-size:13.5px}
+    .btn{width:100%;font-size:15px;padding:14px 20px}
+    .tv-channels{grid-template-columns:repeat(4,1fr)}
+    .pricing{grid-template-columns:1fr 1fr}
+    .price-card:last-child{grid-column:1/-1;max-width:50%;margin:auto;width:100%}
+  }
 </style>
 </head>
-
 <body>
+<div class="wrap">
+  <div class="hero">
+    <img class="logo" src="https://live.shamim-iptv.workers.dev/logo/shamim%20live%20tv" alt="Shamim Live TV Logo">
+    <h1>Shamim Live TV</h1>
+    <span class="tagline">✦ Watch • Enjoy • Stay Connected • ২০০+ লাইভ চ্যানেল ✦</span>
+    <p class="desc">এক অ্যাপেই বিশ্বের সব লাইভ খেলা ও ২০০+ টিভি চ্যানেল — বাফারিং ছাড়াই ফুল HD-তে দেখুন স্মার্টফোন, Android TV ও কম্পিউটারে।</p>
+    <div class="device-hint" id="device-hint"></div>
+    <div class="btn-group">
+      <a class="btn" data-device="tv" href="https://s.id/shamimtv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+        টিভি ভার্সন ডাউনলোড
+        <span class="rec-tag">প্রস্তাবিত</span>
+      </a>
+      <a class="btn" data-device="mobile" href="https://raw.githubusercontent.com/shamimpipon/Shamim-Live-TV-Update/refs/heads/main/app-mobile-release.apk" download="app-mobile-release.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        মোবাইল ভার্সন ডাউনলোড
+        <span class="rec-tag">প্রস্তাবিত</span>
+      </a>
+      <a class="btn btn-web" data-device="pc" href="https://shamim-live-tv.pages.dev/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        ওয়েব বা কম্পিউটারে দেখুন
+        <span class="rec-tag">প্রস্তাবিত</span>
+      </a>
+    </div>
+    <div class="trust-pills">
+      <span class="trust-pill">🔥 ২০০+ লাইভ চ্যানেল</span>
+      <span class="trust-pill">⚽ লাইভ ফুটবল ও ক্রিকেট</span>
+      <span class="trust-pill">🎬 মুভি, নিউজ ও বাংলা</span>
+      <span class="trust-pill">🛡️ বাফার-ফ্রি ফুল HD</span>
+    </div>
+  </div>
 
-<h1>Shamim Live Tv Logo</h1>
+  <div class="tv-showcase" id="tv-showcase" aria-label="চ্যানেল তালিকা প্রিভিউ">
+    <div class="tv-view-bar">
+      <div class="tv-view-switch" role="group" aria-label="ভিউ মোড">
+        <button type="button" class="tv-view-btn" data-view="tv">📺 টিভি / ডেস্কটপ ভিউ</button>
+        <button type="button" class="tv-view-btn" data-view="mobile">📱 মোবাইল ভিউ</button>
+      </div>
+      <span class="tv-live-badge">● LIVE HD</span>
+    </div>
+    <div class="tv-topbar">
+      <div class="tv-cats" id="tv-cats">
+        <button type="button" class="tv-cat active">Sports</button>
+        <button type="button" class="tv-cat">Indian Bangla</button>
+        <button type="button" class="tv-cat">English</button>
+      </div>
+    </div>
+    <div class="tv-channels" id="tv-channels">
+      <div class="tv-ch"><span class="tv-ch-fallback">লোড হচ্ছে...</span></div>
+    </div>
+    <div class="tv-statusbar">
+      <span id="tv-count-info">📺 <b>FHD 1080p</b> • বাফার-ফ্রি স্ট্রিমিং</span>
+      <span>🎮 রিমোটের নাম্বার বাটনেই চ্যানেল পরিবর্তন</span>
+    </div>
+  </div>
 
-<input id="searchBox" type="text" placeholder="🔍 Search Logo..." onkeyup="searchImages()">
+  <div class="tournaments-box">
+    <h3>🏆 বর্তমানে লাইভ চলছে যেসব বড় টুর্নামেন্ট</h3>
+    <div class="tour-grid">
+      <div class="tour-item">⚽ English Premier League (EPL) Live</div>
+      <div class="tour-item">⚽ UEFA Champions League Live</div>
+      <div class="tour-item">🏏 Abu Dhabi T10 &amp; DP World ILT20</div>
+      <div class="tour-item">🏏 Asia Cup &amp; International Cricket</div>
+    </div>
+    <div class="platforms-label">📡 জনপ্রিয় সব স্পোর্টস প্ল্যাটফর্ম এখন এক অ্যাপেই</div>
+    <div class="platforms-row">
+      <span class="platform-pill">SonyLIV</span>
+      <span class="platform-pill">Tapmad</span>
+      <span class="platform-pill">Cricbuzz</span>
+      <span class="platform-pill">T Sports</span>
+      <span class="platform-pill">Willow</span>
+    </div>
+  </div>
 
-<div class="container" id="channels"></div>
+  <h2 class="section-title">প্যাকেজ সমূহ</h2>
+  <div class="pricing">
+    <div class="price-card"><div class="dur">১ মাস</div><div class="amt">১০০</div><div class="unit">টাকা</div></div>
+    <div class="price-card popular"><span class="badge">জনপ্রিয়</span><div class="dur">২ মাস</div><div class="amt">২০০</div><div class="unit">টাকা</div></div>
+    <div class="price-card"><div class="dur">৬ মাস</div><div class="amt">৫০০</div><div class="unit">টাকা</div></div>
+  </div>
 
+  <h2 class="section-title">অ্যাপের সেরা সুবিধাসমূহ</h2>
+  <div class="features-grid">
+    <div class="feature"><span class="ico">📡</span><b>ডিটিএইচ অভিজ্ঞতা</b><span>রিমোটের নাম্বার বাটন চেপেই চ্যানেল পরিবর্তন — টিভি দর্শকদের জন্য উপযুক্ত।</span></div>
+    <div class="feature"><span class="ico">📂</span><b>ক্যাটাগরি অনুযায়ী চ্যানেল</b><span>স্পোর্টস, নিউজ, মুভি ও শিশুদের চ্যানেল আলাদা ক্যাটাগরিতে সাজানো।</span></div>
+    <div class="feature"><span class="ico">⚡</span><b>বাফার-ফ্রি স্ট্রিমিং</b><span>হাই-কোয়ালিটি ভিডিও, কম ইন্টারনেট স্পিডেও স্বচ্ছন্দে দেখার সুবিধা।</span></div>
+    <div class="feature"><span class="ico">🔔</span><b>স্মার্ট নোটিশ বোর্ড</b><span>নতুন চ্যানেল বা আপডেটের খবর সরাসরি নোটিশ বোর্ডে পাবেন।</span></div>
+    <div class="feature"><span class="ico">👤</span><b>ব্যক্তিগত প্রোফাইল</b><span>নিজের নাম ও ছবি দিয়ে প্রোফাইল সাজানো ও মেয়াদ ট্র্যাক করার সুবিধা।</span></div>
+    <div class="feature"><span class="ico">🎨</span><b>প্রিমিয়াম ডার্ক মোড UI</b><span>চোখ ধাঁধানো ডার্ক মোড ও আধুনিক নিওন ডিজাইন, মোবাইল ও টিভি উভয়ের জন্য।</span></div>
+    <div class="feature"><span class="ico">🌐</span><b>সব ডিভাইসে সাপোর্ট</b><span>Android TV, স্মার্টফোন অ্যাপ এবং কম্পিউটার ওয়েব ব্রাউজারে সহজেই ব্যবহারযোগ্য।</span></div>
+    <div class="feature"><span class="ico">🔑</span><b>সহজ অ্যাক্টিভেশন</b><span>কোনো জটিলতা ছাড়াই অ্যাক্টিভেশন কি দিয়ে প্যাকেজ চালু করুন।</span></div>
+  </div>
+
+  <section class="about">
+    <h2>Shamim Live TV কী?</h2>
+    <p>Shamim Live TV একটি প্রিমিয়াম লাইভ টিভি ও আইপিটিভি প্ল্যাটফর্ম, যেখান থেকে ব্যবহারকারীরা স্মার্টফোন, Android TV ও কম্পিউটারে দেশি-বিদেশি লাইভ চ্যানেল, স্পোর্টস, নিউজ ও মুভি উপভোগ করতে পারেন। নিয়মিত নতুন চ্যানেল ও ফিচার যোগ করা হয়।</p>
+    <h2>কীভাবে শুরু করবেন</h2>
+    <div class="steps">
+      <div class="step"><span class="num">১</span><b>ডাউনলোড বা ওপেন করুন</b><span>উপর থেকে আপনার ডিভাইস অনুযায়ী টিভি/মোবাইল অ্যাপ ডাউনলোড করুন অথবা ওয়েব লিংকে যান।</span></div>
+      <div class="step"><span class="num">২</span><b>প্যাকেজ বেছে নিন</b><span>১ মাস (১০০৳), ২ মাস (২০০৳) বা ৬ মাস (৫০০৳)—আপনার সুবিধামতো প্ল্যান পছন্দ করুন।</span></div>
+      <div class="step"><span class="num">৩</span><b>অ্যাক্টিভেট করে দেখুন</b><span>নিচের WhatsApp বাটনে যোগাযোগ করে অ্যাক্টিভেশন কি সংগ্রহ করুন এবং লাইভ টিভি উপভোগ করুন।</span></div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <p>যোগাযোগ ও বিস্তারিত জানতে</p>
+    <a href="https://wa.me/8801638073621" target="_blank">💬 WhatsApp: 01638073621</a>
+  </div>
+
+  <footer>
+    ডাউনলোড বাটনে চাপলে অটোমেটিক ফাইল ডাউনলোড শুরু হবে। কোনো সমস্যা হলে পেজ রিলোড করে আবার চেষ্টা করুন।<br>
+    © Shamim Live TV — Shamimul Haque Samin
+  </footer>
+</div>
 <script>
-const repo = "shamimpipon/ROAR";
+(function(){
+  var ua = navigator.userAgent || "";
+  var isTV = /Android TV|SMART-TV|SmartTV|GoogleTV|BRAVIA|Tizen|Web0S|MiTV|MIBOX|AFT[A-Z0-9]|TV/i.test(ua);
+  var isMobile = !isTV && /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(ua);
+  var target = isTV ? "tv" : (isMobile ? "mobile" : "pc");
+  var hints = {
+    tv: "📺 আপনার ডিভাইস: টিভি — টিভি ভার্সন আপনার জন্য উপযুক্ত",
+    mobile: "📱 আপনার ডিভাইস: মোবাইল — মোবাইল ভার্সন আপনার জন্য উপযুক্ত",
+    pc: "💻 আপনার ডিভাইস: কম্পিউটার — ওয়েব ভার্সন আপনার জন্য উপযুক্ত"
+  };
+  var hintEl = document.getElementById("device-hint");
+  if(hintEl) hintEl.textContent = hints[target];
+  var btns = document.querySelectorAll(".btn-group .btn[data-device]");
+  for(var i=0;i<btns.length;i++){
+    var b = btns[i];
+    if(b.getAttribute("data-device") === target){
+      b.classList.add("is-active");
+      b.classList.remove("is-secondary");
+    } else {
+      b.classList.remove("is-active");
+      b.classList.add("is-secondary");
+    }
+  }
+})();
+(function(){
+  var M3U_URL = "https://livetv.shamim-iptv.workers.dev/playlist/pppp.m3u";
+  var PRIORITY = ["Sports", "Indian Bangla", "English", "Bangla", "Hindi Movie", "Kids", "Documentary", "Music", "Islamic"];
+  var catsEl = document.getElementById("tv-cats");
+  var chEl = document.getElementById("tv-channels");
+  var infoEl = document.getElementById("tv-count-info");
+  var showcaseEl = document.getElementById("tv-showcase");
+  var viewBtns = document.querySelectorAll(".tv-view-btn[data-view]");
+  if(!catsEl || !chEl) return;
 
-async function loadImages() {
-    const api = `https://api.github.com/repos/${repo}/contents`;
-    const response = await fetch(api);
-    const data = await response.json();
-    const container = document.getElementById("channels");
-    container.innerHTML = "";
+  function setViewMode(mode){
+    if(showcaseEl){
+      showcaseEl.classList.toggle("is-mobile-view", mode === "mobile");
+      showcaseEl.classList.toggle("is-tv-view", mode !== "mobile");
+    }
+    for(var v=0;v<viewBtns.length;v++){
+      viewBtns[v].classList.toggle("active", viewBtns[v].getAttribute("data-view") === mode);
+    }
+  }
+  var autoMobile = !/Android TV|SMART-TV|SmartTV|GoogleTV|BRAVIA|Tizen|Web0S|MiTV|MIBOX|AFT[A-Z0-9]|TV/i.test(navigator.userAgent || "") && (/Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent || "") || window.innerWidth <= 620);
+  setViewMode(autoMobile ? "mobile" : "tv");
+  for(var vb=0;vb<viewBtns.length;vb++){
+    viewBtns[vb].onclick = function(){ setViewMode(this.getAttribute("data-view")); };
+  }
 
-    data.forEach(file => {
-        if (file.name.match(/\.(png|jpg|jpeg|webp)$/i)) {
-            const card = document.createElement("div");
-            card.className = "card";
-            card.setAttribute("data-name", file.name.toLowerCase());
-            
-            card.innerHTML = `
-                <div class="image-box">
-                    <img src="${file.download_url}" alt="${file.name}">
-                </div>
-                <div class="logo-name" title="${file.name}">${file.name}</div>
-                <div class="bottom">
-                    <button onclick="copyUrl('${file.download_url}',this)">Copy URL</button>
-                    <span class="size">${(file.size / 1024).toFixed(1)} KB</span>
-                </div>
-            `;
-            container.appendChild(card);
+  var groups = {};
+  var order = [];
+  var totalCount = 0;
+
+  function renderCategory(cat){
+    var btns = catsEl.querySelectorAll(".tv-cat");
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle("active", btns[i].getAttribute("data-cat") === cat);
+    }
+    var list = groups[cat] || [];
+    chEl.innerHTML = "";
+    for(var j=0;j<list.length;j++){
+      var item = list[j];
+      var card = document.createElement("div");
+      card.className = "tv-ch";
+      card.title = item.name;
+
+      var badge = document.createElement("span");
+      badge.className = "tv-ch-live";
+      badge.textContent = "LIVE";
+      card.appendChild(badge);
+
+      if(item.logo){
+        var img = document.createElement("img");
+        img.src = item.logo;
+        img.alt = item.name;
+        img.loading = "lazy";
+        img.onerror = function(){
+          var fb = document.createElement("span");
+          fb.className = "tv-ch-fallback";
+          fb.textContent = this.alt;
+          if(this.parentNode) this.parentNode.replaceChild(fb, this);
+        };
+        card.appendChild(img);
+      } else {
+        var fb = document.createElement("span");
+        fb.className = "tv-ch-fallback";
+        fb.textContent = item.name;
+        card.appendChild(fb);
+      }
+      chEl.appendChild(card);
+    }
+    if(infoEl){
+      infoEl.innerHTML = "📺 মোট <b>" + totalCount + "+</b> চ্যানেল • " + cat + " (" + list.length + ")";
+    }
+  }
+
+  fetch(M3U_URL)
+    .then(function(res){ return res.text(); })
+    .then(function(text){
+      var lines = text.split(/\r?\n/);
+      for(var i=0;i<lines.length;i++){
+        var line = lines[i];
+        if(line.indexOf("#EXTINF:") !== 0) continue;
+        var gMatch = line.match(/group-title="([^"]*)"/i);
+        var lMatch = line.match(/tvg-logo="([^"]*)"/i);
+        var commaIdx = line.lastIndexOf(",");
+        var name = commaIdx !== -1 ? line.slice(commaIdx + 1).trim() : "";
+        if(!name) continue;
+        var group = (gMatch && gMatch[1].trim()) ? gMatch[1].trim() : "Others";
+        var logo = lMatch ? lMatch[1].trim() : "";
+        if(!groups[group]){
+          groups[group] = [];
+          order.push(group);
         }
+        groups[group].push({ name: name, logo: logo });
+        totalCount++;
+      }
+      for(var g in groups){
+        if(Object.prototype.hasOwnProperty.call(groups, g)){
+          groups[g].reverse();
+        }
+      }
+      order.sort(function(a, b){
+        var ia = PRIORITY.indexOf(a);
+        var ib = PRIORITY.indexOf(b);
+        if(ia === -1 && ib === -1) return a.localeCompare(b);
+        if(ia === -1) return 1;
+        if(ib === -1) return -1;
+        return ia - ib;
+      });
+      if(order.length === 0) return;
+      catsEl.innerHTML = "";
+      for(var k=0;k<order.length;k++){
+        (function(catName){
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tv-cat";
+          btn.setAttribute("data-cat", catName);
+          btn.textContent = catName + " (" + groups[catName].length + ")";
+          btn.onclick = function(){ renderCategory(catName); };
+          catsEl.appendChild(btn);
+        })(order[k]);
+      }
+      renderCategory(order[0]);
+    })
+    .catch(function(){
+      chEl.innerHTML = '<div class="tv-ch"><b>T Sports</b><span>লাইভ স্পোর্টস</span></div><div class="tv-ch"><b>Star Sports</b><span>ক্রিকেট ও ফুটবল</span></div><div class="tv-ch"><b>Colors Bangla</b><span>বাংলা বিনোদন</span></div><div class="tv-ch"><b>Sony Max</b><span>মুভি চ্যানেল</span></div>';
     });
-}
-
-function searchImages() {
-    const input = document.getElementById("searchBox").value.toLowerCase();
-    const cards = document.querySelectorAll(".card");
-    cards.forEach(card => {
-        const name = card.getAttribute("data-name");
-        card.style.display = name.includes(input) ? "" : "none";
-    });
-}
-
-function copyUrl(url, btn) {
-    navigator.clipboard.writeText(url);
-    btn.innerText = "✓ Copied";
-    btn.style.background = "#16a34a";
-    setTimeout(() => {
-        btn.innerText = "Copy URL";
-        btn.style.background = "#22c55e";
-    }, 2000);
-}
-
-loadImages();
+})();
 </script>
-
 </body>
 </html>
